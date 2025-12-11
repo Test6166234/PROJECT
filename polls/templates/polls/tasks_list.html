@@ -1,0 +1,21 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Список задач{% endblock %}
+
+{% block content %}
+<h1 class="gradient-text text-shadow">Список задач</h1>
+
+<div class="task-list">
+    {% if tasks %}
+        {% for task in tasks %}
+        <div class="task-card" style="background: linear-gradient(135deg, #1f4037, #99f2c8);">
+            <h3 class="gradient-text">{{ task.title }}</h3>
+            <p>{{ task.description|default:"Нет описания" }}</p>
+            <a class="btn-link" href="{% url 'task_detail' task.id %}">Подробнее</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Нет задач.</p>
+    {% endif %}
+</div>
+{% endblock %}

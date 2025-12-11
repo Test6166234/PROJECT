@@ -1,0 +1,107 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    color: #FFD700;
+    overflow-x: hidden;
+}
+
+header, footer, .page-content {
+    position: relative;
+    z-index: 10;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #FFD700;
+}
+
+/* ---------- Навигация ---------- */
+.navigation {
+    text-align: center;
+    margin: 20px 0;
+    padding: 12px 0;
+    border-radius: 12px;
+    display: inline-block;
+    background: rgba(0,0,0,0.5);
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #FFD700;
+    margin: 0 18px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ---------- Градиентный текст и тень ---------- */
+.gradient-text {
+    background: linear-gradient(90deg, #ffd700, #ff4e50);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 6s ease infinite alternate;
+    font-weight: bold;
+}
+
+.text-shadow {
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.8);
+}
+
+/* ---------- Карточки ---------- */
+.task-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.task-card {
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    text-align: center;
+    backdrop-filter: blur(3px);
+}
+
+.task-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* ---------- Кнопки ---------- */
+.btn-link {
+    display: inline-block;
+    margin: 10px 5px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #ff4e50, #f9d423);
+    background-size: 200% 200%;
+    animation: gradientMove 5s ease infinite alternate;
+    color: #FFD700;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.btn-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 768px) {
+    body { padding: 0 15px; }
+    .task-list { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .navigation a { margin: 0 10px; padding: 8px 14px; }
+}

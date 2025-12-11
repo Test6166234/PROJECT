@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мое приложение{% endblock %}</title>
+
+    <!-- Основной CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <!-- Фон трансформеров с частицами -->
+    <link rel="stylesheet" href="{% static 'css/transformers_bg.css' %}">
+</head>
+<body>
+
+    <!-- Динамический фон с частицами -->
+    <div class="transformers-bg">
+        <canvas id="bgCanvas"></canvas>
+    </div>
+
+    <header>
+        <div class="navigation">
+            <a href="{% url 'tasks_list' %}">Все задачи</a>
+            <a href="{% url 'completed_tasks' %}">Выполненные</a>
+            <a href="{% url 'about' %}">О нас</a>
+            <a href="{% url 'settings' %}">Настройки</a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        &copy; 2025 Мое приложение
+    </footer>
+
+    <!-- Скрипт для частиц на фоне -->
+    <script>
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        const particles = [];
+
+        function createParticle() {
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2 + 1,
+                dx: (Math.random() - 0.5) * 0.5,
+                dy: (Math.random() - 0.5) * 0.5
+            };
+        }
+
+        for (let i = 0; i < 150; i++) {
+            particles.push(createParticle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.fill();
+                p.x += p.dx;
+                p.y += p.dy;
+                if(p.x < 0 || p.x > width) p.dx *= -1;
+                if(p.y < 0 || p.y > height) p.dy *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+</html>
